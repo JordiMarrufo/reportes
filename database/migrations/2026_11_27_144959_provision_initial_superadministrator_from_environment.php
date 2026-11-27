@@ -27,7 +27,7 @@ return new class extends Migration
 
         Validator::make(['email' => $email, 'password' => $password], [
             'email' => ['required', 'email', 'max:255'],
-            'password' => ['required', Password::min(12)->mixedCase()->numbers()->symbols()],
+            'password' => ['required', Password::min(8)->mixedCase()->numbers()],
         ])->validate();
 
         $role = Role::query()->where('code', 'superadmin')->firstOrFail();
