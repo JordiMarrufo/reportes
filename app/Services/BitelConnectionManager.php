@@ -6,9 +6,11 @@ use App\Contracts\BitelConnectionInterface;
 
 class BitelConnectionManager
 {
+    public function __construct(private readonly MsuiteSettings $settings) {}
+
     public function connection(): BitelConnectionInterface
     {
-        return config('services.bitel.mode') === 'real'
+        return $this->settings->mode() === 'real' && $this->settings->enabled()
             ? app(MsuiteConnectionService::class)
             : app(MockBitelConnection::class);
     }

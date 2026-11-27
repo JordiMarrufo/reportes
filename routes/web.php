@@ -1,14 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin\MsuiteSettingsController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::middleware('auth')->group(function (): void {
-    Route::get('/', function () {
-        return Inertia::render('Dashboard', [
-            'mode' => config('services.bitel.mode'),
-            'msuiteEnabled' => (bool) config('services.msuite.enabled'),
-            'bridgeConfigured' => filled(config('services.msuite.bridge_url')) && filled(config('services.msuite.bridge_token')),
-        ]);
-    })->name('dashboard');
+    Route::get('/', DashboardController::class)->name('dashboard');
+
+    Route::middleware('role:superadmin,admin')->prefix('admin/settings/msuite')->name('admin.settings.msuite.')->group(function (): void {
+        Route::get('/', [MsuiteSettingsController::class, 'index'])->name('index');
+        Route::put('/', [MsuiteSettingsController::class, 'update'])->name('update');
+        Route::post('/check/{component}', [MsuiteSettingsController::class, 'check'])->name('check');
+    });
 });
