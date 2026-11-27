@@ -15,7 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(BitelSystemSeeder::class);
+        $this->call([BitelSystemSeeder::class, RoleSeeder::class]);
 
         User::factory()->create([
             'name' => 'Test User',

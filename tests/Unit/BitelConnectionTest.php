@@ -1,10 +1,13 @@
 <?php
 
+namespace Tests\Unit;
+
 use App\Services\MockBitelConnection;
 use App\Services\MsuiteConnectionService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use RuntimeException;
 use Tests\TestCase;
 
 class BitelConnectionTest extends TestCase

@@ -12,9 +12,19 @@ Laravel 13 / PHP 8.3 application scaffold for authorized Bitel system connectivi
 
 No real Bitel report endpoints or authentication have been invented. Demo requests are clearly marked simulated and contain no Bitel results.
 
+## Authentication and initial administrator
+
+The dashboard requires session login. Fortify provides login/logout and throttles repeated attempts; public registration and password reset are disabled. User passwords use Laravel's hash cast. Roles are `superadmin`, `admin`, `supervisor`, `distributor` and `authorized-user`, with CP/DF scopes stored separately. Create the initial administrator after migrations and seeders:
+
+```sh
+php artisan users:create-admin
+```
+
+The command interactively requests a unique email and confirmed password (minimum 12 characters with mixed case, numbers and symbols). No default account or password is created. The example environment encrypts sessions; enable secure cookies in production behind HTTPS. Two-factor authentication, password recovery, user management screens and assignment of granular scopes still need implementation.
+
 ## Not implemented yet
 
-This is the first working foundation, not the complete system from the specification. Login/role authorization and CP/DF scopes, admin connection settings UI, request/queue workflow, report exports, WhatsApp webhook and sending, agent API, full audit/events schema, scheduled health checks/circuit breaker, and complete OpenAPI for Laravel endpoints remain to be built. The `ReportExecutionService` deliberately refuses to run without an authorized report adapter.
+This is the first working foundation, not the complete system from the specification. Admin connection settings UI, request/queue workflow, report exports, WhatsApp webhook and sending, agent API, full audit/events schema, scheduled health checks/circuit breaker, and complete OpenAPI for Laravel endpoints remain to be built. The `ReportExecutionService` deliberately refuses to run without an authorized report adapter.
 
 The bridge is external and absent. Laravel does not manage Docker or configure the VPS. See [MSuite integration](docs/MSUITE-INTEGRATION.md), [bridge contract](docs/BRIDGE-API-CONTRACT.md) and [WhatsApp setup](docs/WHATSAPP-SETUP.md).
 

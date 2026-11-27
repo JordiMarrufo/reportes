@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { useForm, usePage } from '@inertiajs/vue3';
 import { Activity, ShieldCheck, Wifi, Server, CircleAlert } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -9,6 +10,8 @@ const props = defineProps({
 });
 
 const modeLabel = computed(() => props.mode === 'real' ? 'Conexión real' : 'Demostración');
+const page = usePage();
+const logout = useForm({});
 </script>
 
 <template>
@@ -20,7 +23,11 @@ const modeLabel = computed(() => props.mode === 'real' ? 'Conexión real' : 'Dem
                     <h1 class="mt-2 text-3xl font-semibold tracking-tight">Panel de conexión</h1>
                     <p class="mt-2 text-slate-400">Supervisa el puente privado y gestiona solicitudes autorizadas.</p>
                 </div>
-                <span class="rounded-full border border-cyan-800 bg-cyan-950/70 px-4 py-2 text-sm text-cyan-200">{{ modeLabel }}</span>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-slate-400">{{ page.props.auth.user?.name }}</span>
+                    <button class="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800" @click="logout.post('/logout')">Cerrar sesión</button>
+                    <span class="rounded-full border border-cyan-800 bg-cyan-950/70 px-4 py-2 text-sm text-cyan-200">{{ modeLabel }}</span>
+                </div>
             </header>
 
             <section class="grid gap-4 md:grid-cols-3" aria-label="Estado de conexión">
