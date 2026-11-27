@@ -26,6 +26,8 @@ php artisan users:create-admin
 
 The command interactively requests a unique email and confirmed password (minimum 12 characters with mixed case, numbers and symbols). No demo account or default password is seeded. The example environment encrypts sessions; enable secure cookies in production behind HTTPS. Two-factor authentication, password recovery, user management screens and enforcement/assignment of granular scopes still need implementation.
 
+To create the supplied admin in another environment, first apply migrations, then run `php artisan users:provision-admin jordygongora11@gmail.com`. This interactive console command creates the account if absent or resets its password if present, then assigns the superadministrator role. Password input is hidden and is never placed in shell history.
+
 After signing in as a superadministrator, use **Configuración MSuite** from the dashboard. Settings are saved in MariaDB and encrypted at rest with `APP_KEY`; the bridge token is never sent back to Vue. Only the superadministrator and administrator roles can open or update this screen. The proposed local bridge must still be installed by the VPS administrator. Apply pending schema changes with `php artisan migrate` after a backup and review.
 
 The status page keeps separate bridge, MSuite, gateway and Bitel checks. The scheduler polls every minute but performs network checks only when the configured interval is due (5 minutes by default); checks do not run while disabled or in demo mode. Ensure the existing Laravel scheduler invokes `php artisan schedule:run` every minute. Readiness endpoints only report what the intermediary can actually verify.
