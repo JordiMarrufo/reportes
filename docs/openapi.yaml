@@ -1,0 +1,63 @@
+openapi: 3.1.0
+info:
+  title: MSuite Bridge Contract (proposed)
+  version: 1.0.0
+  description: Proposed contract for a future loopback-only intermediary. No bridge is included or installed.
+servers:
+  - url: http://127.0.0.1:18080
+    description: Proposed local-only address; not an existing service
+security:
+  - BearerAuth: []
+paths:
+  /api/v1/health:
+    get:
+      summary: Bridge liveness only
+      responses:
+        '200':
+          description: Bridge responds; this does not establish MSuite or Bitel connectivity
+  /api/v1/status:
+    get:
+      summary: Verifiable intermediary connectivity status
+      responses:
+        '200':
+          description: Status of components the bridge can actually verify
+  /api/v1/test-connection:
+    post:
+      summary: Test a configured allowlisted destination
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [destination_id]
+              properties:
+                destination_id: { type: string, pattern: '^[a-z0-9-]+$' }
+      responses:
+        '200': { description: Test result; no result is implied by this specification }
+  /api/v1/request:
+    post:
+      summary: Request a bounded operation against an allowlisted destination
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [request_id, destination_id, method, path]
+              properties:
+                request_id: { type: string, format: uuid }
+                destination_id: { type: string, pattern: '^[a-z0-9-]+$' }
+                method: { type: string, enum: [GET, POST, PUT, PATCH, DELETE, HEAD] }
+                path: { type: string, pattern: '^/(?!/)' }
+                query: { type: object }
+                timeout: { type: integer, minimum: 1, maximum: 30 }
+      responses:
+        '200': { description: Result of a bridge operation }
+        '401': { description: Authentication required }
+        '422': { description: Invalid request or destination }
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
